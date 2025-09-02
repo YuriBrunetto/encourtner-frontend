@@ -1,18 +1,23 @@
+import type { RefObject } from 'react'
+
 interface InputProps {
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void
   value: string
   placeholder?: string
   readOnly?: boolean
+  inputRef?: RefObject<HTMLInputElement | null>
 }
 
 const Input = ({
   onChange,
   value,
   placeholder,
-  readOnly = false
+  readOnly = false,
+  inputRef
 }: InputProps) => {
   return (
     <input
+      ref={inputRef}
       type="text"
       onChange={onChange}
       placeholder={placeholder}
